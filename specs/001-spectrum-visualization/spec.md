@@ -85,10 +85,11 @@ As an end customer, I can browse sensors grouped under equipment lines and locat
 - **FR-017**: System MUST provide a dual-thumb timeline range selector with drag-to-pan behavior for the selected window.
 - **FR-018**: System MUST constrain timeline interaction so selected range remains within 0-100% bounds and preserves minimum separation between thumbs.
 - **FR-019**: System MUST display statistics for the selected range including Average, Maximum, Minimum, and Data Points.
-- **FR-020**: System MUST provide visible Refresh and Export actions in the trend analysis header.
-- **FR-021**: System MUST maintain visual states for selected sensor and active navigation item consistent with the design tokens and component patterns used in the Make file.
-- **FR-022**: System MUST keep currently non-analytics modules as placeholder-capable views while preserving navigation and page-title behavior, until feature-specific content is implemented.
-- **FR-023**: System MUST apply role-aware rendering rules for dashboard-level widgets and quick actions according to user role hierarchy (viewer < user < manager < admin).
+- **FR-020**: System MUST provide a visible Refresh button in the trend analysis header that, when clicked, fetches the latest trend data from the backend for the currently selected sensor and control state.
+- **FR-021**: System MUST provide a visible Export button in the trend analysis header that exports the selected range of trend data as a CSV file with columns: timestamp, value, and relevant signal/axis/parameter context.
+- **FR-022**: System MUST maintain visual states for selected sensor and active navigation item consistent with the design tokens and component patterns used in the Make file.
+- **FR-023**: System MUST keep currently non-analytics modules as placeholder-capable views while preserving navigation and page-title behavior, until feature-specific content is implemented.
+- **FR-024**: System MUST make all seven navigation modules visible to all authenticated users (no role-based hiding of navigation items). Role-aware rendering applies only to content and actions within modules (e.g., dashboard widgets, quick actions, data filters) according to user role hierarchy (viewer < user < manager < admin).
 
 ### Key Entities *(include if feature involves data)*
 
@@ -111,7 +112,16 @@ As an end customer, I can browse sensors grouped under equipment lines and locat
 ## Assumptions
 
 - The Figma Make source is the sole design and interaction authority for this spec baseline, including component usage and visual token references.
-- Initial implementation can use mock or synthetic time-series data while backend sensor integrations are staged later.
+- **Backend API will be available at sprint start**: UI will be built to consume a real backend API for sensor equipment and trend data (not mock/synthetic data).
 - Export and Refresh controls are required in UI for this phase; detailed backend export format and refresh intervals will be finalized during planning.
 - Asset Management and Condition Monitoring detailed page content beyond shared shell/navigation remains out of scope for this feature spec iteration.
 - End customers primarily use this capability to evaluate equipment vibration health in production facilities and to trigger further maintenance investigation.
+
+## Clarifications
+
+### Session 2026-05-06
+
+- Q: What is the primary source for trend data in this sprint? → A: Connect to a real backend API that will be available at sprint start.
+- Q: How should the Refresh action behave with real backend data? → A: Manual-only: User clicks Refresh button to fetch latest data; no automatic updates.
+- Q: What file format should the Export action produce? → A: CSV (comma-separated values) with timestamps and values.
+- Q: Should all seven navigation modules be role-gated, or only specific ones? → A: All modules visible to all authenticated users; no role-based hiding.
